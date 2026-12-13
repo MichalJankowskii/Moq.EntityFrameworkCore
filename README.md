@@ -71,13 +71,13 @@ userContextMock.Setup(x => x.Users).ReturnsDbSetWithGlobalFilter(users, u => u.I
 
 It also works with a mocked interface exposing `Set<TEntity>()`:
 ```csharp
+var contextMock = new Mock<IUserContext>();
+contextMock.Setup(x => x.Set<User>()).ReturnsDbSetWithGlobalFilter(users, u => u.IsActive);
+
 public interface IUserContext
 {
     DbSet<T> Set<T>() where T : class;
 }
-
-var contextMock = new Mock<IUserContext>();
-contextMock.Setup(x => x.Set<User>()).ReturnsDbSetWithGlobalFilter(users, u => u.IsActive);
 ```
 
 ## New Usage Option: ReturnsDbSetDynamic
